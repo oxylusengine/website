@@ -31,8 +31,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Refresh changelog
-        run: curl -fsSL https://raw.githubusercontent.com/oxylusengine/Oxylus/main/CHANGELOG.md -o CHANGELOG.md || echo "keeping committed CHANGELOG.md"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

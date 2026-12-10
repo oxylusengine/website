@@ -7,82 +7,339 @@
   <meta name="description" content="Oxylus is a data-driven game engine written in C++ for 2D and 3D games. It is free and open source.">
   <title>Oxylus Engine</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <meta property="og:title" content="Oxylus Engine">
+  <meta property="og:description" content="Oxylus is a data-driven game engine written in C++ for 2D and 3D games. It is free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/captures/sponza-lit.webp">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.className = "js";</script>
-  <script src="js/features.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <noscript>
-    <div class="noscript">
-      <h1>Oxylus Engine</h1>
-      <p>Oxylus is a data-driven game engine written in C++ for 2D and 3D games. It is free and open source.</p>
-      <ul>
-        <li>Oxylus</li>
-        <li>Meshlet rendering</li>
-        <li>Global illumination</li>
-        <li>Virtual shadow maps</li>
-        <li>Ambient occlusion</li>
-        <li>Sky and atmosphere</li>
-        <li>Post-processing</li>
-        <li>Particles</li>
-        <li>2D rendering</li>
-        <li>Physics</li>
-        <li>Audio</li>
-        <li>Networking</li>
-        <li>C# scripting</li>
-        <li>Editor</li>
-        <li>Platforms</li>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/logo-mark.svg" width="24" height="25" alt="">Oxylus</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#editor">Editor</a></li>
+        <li><a href="#scripting">Scripting</a></li>
+        <li><a href="#get-started">Get started</a></li>
       </ul>
-      <p><a href="https://github.com/oxylusengine/Oxylus">Source</a> | <a href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a></p>
-    </div>
-  </noscript>
+      <ul class="nav-ext">
+        <li class="wide-only"><a href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a></li>
+        <li><a href="https://discord.gg/cbQDJrWszk">Discord</a></li>
+        <li><a class="btn btn-secondary btn-small" href="https://github.com/oxylusengine/Oxylus">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <div class="app" id="app">
-    <header class="menubar">
-      <img class="logo" src="assets/logo-mark.svg" alt="" width="19" height="20"><span class="brand">Oxylus</span>
-      <nav aria-label="Main">
-        <a href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a>
-        <a href="https://github.com/oxylusengine/Oxylus">Source</a>
-        <a href="https://discord.gg/cbQDJrWszk">Discord</a>
-        <a href="https://github.com/oxylusengine/Oxylus/blob/main/LICENSE.txt">License</a>
-      </nav>
-      <span class="version muted">0.1.0 (unreleased)</span>
-    </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Oxylus Engine</h1>
+        <p class="lead">A data-driven game engine written in C++ for 2D and 3D games. Free and open source.</p>
+        <p class="actions">
+          <a class="btn btn-primary" href="#get-started">Get started</a>
+          <a class="btn btn-secondary" href="https://github.com/oxylusengine/Oxylus">View on GitHub</a>
+        </p>
+        <p class="note">Version 0.1.0, unreleased. Oxylus is in early development and its APIs will change.</p>
 
-    <main class="workspace" id="workspace">
-      <div class="left" id="left">
-        <div class="top" id="top">
-          <section class="panel hier" id="p-hier" aria-labelledby="t-hier">
-            <div class="tabstrip"><span class="tab active" id="t-hier">Scene Hierarchy</span></div>
-            <div class="panel-body" id="hier-body"></div>
-          </section>
-          <div class="splitter v" id="sp-hier" role="separator" aria-orientation="vertical" aria-label="Resize scene hierarchy"></div>
-          <section class="panel view" id="p-view" aria-labelledby="t-view">
-            <div class="tabstrip"><span class="tab active" id="t-view">Viewport:Sponza</span></div>
-            <div class="view-body" id="view-body"></div>
-          </section>
-        </div>
-        <div class="splitter h" id="sp-bottom" role="separator" aria-orientation="horizontal" aria-label="Resize bottom panel"></div>
-        <section class="panel bottom" id="p-bottom" aria-label="Console, script and changelog">
-          <div class="tabstrip" role="tablist" aria-label="Bottom panel" id="bottom-tabs"></div>
-          <div class="panel-body" id="bottom-body"></div>
-        </section>
+        <figure class="figure">
+          <div class="window window-accent">
+            <div class="titlebar">
+              <span class="tab">Viewport</span>
+              <div class="switcher" id="view-switcher" role="group" aria-label="Viewport view">
+                <button type="button" aria-pressed="true" data-view="lit">Lit</button>
+                <button type="button" aria-pressed="false" data-view="triangles">Triangles</button>
+                <button type="button" aria-pressed="false" data-view="overdraw">Overdraw</button>
+              </div>
+            </div>
+            <img id="hero-shot" src="assets/captures/sponza-lit.webp" width="1206" height="553" alt="Sponza atrium rendered with full lighting">
+          </div>
+          <figcaption id="hero-caption" class="caption">Sponza, rendered in the editor viewport.</figcaption>
+        </figure>
       </div>
-      <div class="splitter v" id="sp-insp" role="separator" aria-orientation="vertical" aria-label="Resize inspector"></div>
-      <section class="panel insp" id="p-insp" aria-labelledby="t-insp">
-        <div class="tabstrip"><span class="tab active" id="t-insp">Inspector</span></div>
-        <div class="panel-body" id="insp-body"></div>
-      </section>
-    </main>
+    </section>
 
-    <footer class="statusbar">
-      <a class="frame" href="https://github.com/oxylusengine/Oxylus">GitHub</a>
-      <a class="frame" href="https://discord.gg/cbQDJrWszk">Discord</a>
-      <a class="frame" href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a>
-      <span class="muted">Apache 2.0</span>
-      <span class="muted selected-label" id="status-selected">Selected: Oxylus</span>
-    </footer>
-  </div>
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">Features</h2>
+
+        <h3>Rendering</h3>
+        <div class="grid">
+          <article class="card">
+            <h4>Meshlet rendering</h4>
+            <p>Geometry is split into meshlets and drawn through VK_EXT_mesh_shader where the GPU supports it, with a compute-based path for hardware that does not.</p>
+            <ul class="checks">
+              <li>Mesh shader path with a compute fallback</li>
+              <li>Frustum, occlusion and triangle culling</li>
+              <li>Automatic LOD generation and selection</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Global illumination</h4>
+            <p>Indirect lighting is computed in real time with dynamic diffuse global illumination (DDGI), so bounced light follows moving lights and geometry without baking.</p>
+            <ul class="checks">
+              <li>Probe volume as a component on an entity</li>
+              <li>Several cascades</li>
+              <li>Can follow the camera</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Virtual shadow maps</h4>
+            <p>Directional, point and spot lights cast shadows through virtual shadow maps, which spend shadow resolution only where the camera can see it. The implementation is by <a href="https://github.com/MatejSakmary">Matěj Sakmary</a>.</p>
+            <ul class="checks">
+              <li>Directional, point and spot lights</li>
+              <li>Contact shadows for fine detail</li>
+              <li>Configurable shadow distance and clipmaps</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Ambient occlusion</h4>
+            <p>Screen-space ambient occlusion uses <a href="https://cdrinmatane.github.io/posts/ssaovb-code/">GT-VBAO</a>, ground-truth ambient occlusion with visibility bitmasks, and is combined with the occlusion baked into materials.</p>
+            <ul class="checks">
+              <li>Screen-space GT-VBAO</li>
+              <li>Combined with baked material occlusion</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Sky and atmosphere</h4>
+            <p>The sky is a physically based atmosphere model driven by the sun light, so time of day comes from rotating one entity.</p>
+            <ul class="checks">
+              <li>Atmosphere component</li>
+              <li>Height fog component</li>
+              <li>Local fog volumes</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Post-processing</h4>
+            <p>The frame is rendered in HDR and finished with physically based bloom and depth of field, tonemapping and auto exposure.</p>
+            <ul class="checks">
+              <li>Bloom and depth of field</li>
+              <li>Tonemapping and auto exposure</li>
+              <li>Chromatic aberration, film grain and vignette</li>
+              <li>Sharpening</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Particles</h4>
+            <p>Particle systems are assets attached to an entity through a component. Each instance can scale its simulation speed and emission rate and override the system's parameters.</p>
+            <ul class="checks">
+              <li>Particle system assets</li>
+              <li>Per-instance speed and emission scale</li>
+              <li>Optional parameter overrides</li>
+              <li>Play on awake</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>2D rendering</h4>
+            <p>2D games use the same renderer and the same entity component system as 3D ones.</p>
+            <ul class="checks">
+              <li>Sprites</li>
+              <li>Sprite animations</li>
+              <li>Tilemaps</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Simulation</h3>
+        <div class="grid">
+          <article class="card">
+            <h4>Physics</h4>
+            <p>Physics runs on <a href="https://github.com/jrouwe/JoltPhysics">Jolt</a> and is multithreaded. Collider shapes and a character controller are plain components added to an entity.</p>
+            <ul class="checks">
+              <li>Static, kinematic and dynamic rigid bodies</li>
+              <li>Degrees of freedom restricted per axis</li>
+              <li>Box, sphere, capsule, tapered capsule, cylinder and mesh colliders</li>
+              <li>Character controller</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Audio</h4>
+            <p>3D positional audio is built on <a href="https://github.com/mackron/miniaudio">miniaudio</a>. Sources and listeners are components on entities in the scene.</p>
+            <ul class="checks">
+              <li>Spatial 3D audio</li>
+              <li>Audio source component</li>
+              <li>Audio listener component</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Networking</h4>
+            <p>Networking is built on <a href="https://github.com/zpl-c/enet">enet</a>, a thin reliable layer over UDP.</p>
+            <ul class="checks">
+              <li>enet transport</li>
+              <li>Reliable delivery over UDP</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Tools</h3>
+        <div class="grid">
+          <article class="card">
+            <h4>C# scripting</h4>
+            <p>Gameplay can be written entirely in C#. Scripts declare components and systems with attributes, and the systems run inside the same <a href="https://github.com/SanderMertens/flecs">flecs</a> world as the engine's own. <a href="#scripting">See the example</a>.</p>
+            <ul class="checks">
+              <li>Systems, events and behaviours</li>
+              <li>Components declared in C#</li>
+              <li>C++ only for app initialization and custom rendering</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Editor</h4>
+            <p>The editor is built with <a href="https://github.com/ocornut/imgui">Dear ImGui</a> and is optional. <a href="#editor">See the editor</a>.</p>
+            <ul class="checks">
+              <li>Scene hierarchy and inspector</li>
+              <li>Viewport with debug visualizations</li>
+              <li>Content browser</li>
+              <li>Activity log and console</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Platforms</h4>
+            <p>Oxylus builds on Windows, Linux and macOS. macOS runs Vulkan through KosmicKrisp.</p>
+            <ul class="checks">
+              <li>Windows and Linux</li>
+              <li>macOS through KosmicKrisp</li>
+              <li>Vulkan graphics API</li>
+              <li>Built with Xmake</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="editor" class="section" aria-labelledby="editor-title">
+      <div class="wrap">
+        <h2 id="editor-title">Editor</h2>
+        <div class="prose">
+          <p>The editor is built with Dear ImGui and is optional. It has a scene hierarchy, a viewport with debug visualizations, a component inspector and a content browser.</p>
+          <p>The engine is built on an entity component system, and the editor is optional: a whole game can be written in code, with the editor used only where it saves time.</p>
+        </div>
+        <figure class="figure">
+          <div class="window">
+            <div class="titlebar"><span class="tab">Oxylus Editor</span></div>
+            <a href="assets/captures/editor.webp"><img src="assets/captures/editor.webp" width="2000" height="1047" loading="lazy" alt="The Oxylus editor with the scene hierarchy, viewport, inspector and content browser"></a>
+          </div>
+          <figcaption class="caption">The Oxylus editor. <a href="assets/captures/editor.webp">Open the full-size image</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="scripting" class="section" aria-labelledby="scripting-title">
+      <div class="wrap split">
+        <div class="split-text">
+          <h2 id="scripting-title">C# scripting</h2>
+          <p>Gameplay can be written entirely in C#. Scripts declare components and systems with attributes, and the systems run inside the same flecs world as the engine's own.</p>
+          <p>C++ is only needed for app initialization and custom rendering.</p>
+          <ul class="checks">
+            <li>Components and systems declared with attributes</li>
+            <li>Runs in the same flecs world as the engine</li>
+            <li>C++ only needed for app initialization and custom rendering</li>
+          </ul>
+          <p><a href="https://github.com/oxylusengine/Oxylus/tree/main/OxylusScriptingDotNet">Scripting source</a></p>
+        </div>
+        <figure class="split-code">
+          <div class="window">
+            <div class="titlebar"><span class="tab">Movement.cs</span></div>
+            <pre class="code" tabindex="0"><code><span class="tk-kw">using</span> <span class="tk-type">System</span>.<span class="tk-type">Numerics</span>;
+<span class="tk-kw">using</span> <span class="tk-type">Oxylus</span>;
+
+<span class="tk-attr">[Component]</span>
+<span class="tk-kw">public</span> <span class="tk-kw">struct</span> <span class="tk-type">Velocity</span>
+{
+    <span class="tk-kw">public</span> <span class="tk-type">Vector3</span> <span class="tk-type">Value</span>;
+}
+
+<span class="tk-attr">[Component]</span>
+<span class="tk-kw">public</span> <span class="tk-kw">struct</span> <span class="tk-type">Countdown</span>
+{
+    <span class="tk-kw">public</span> <span class="tk-kw">float</span> <span class="tk-type">Seconds</span>;
+    <span class="tk-kw">public</span> <span class="tk-kw">int</span> <span class="tk-type">Ticks</span>;
+}
+
+<span class="tk-attr">[Component]</span>
+<span class="tk-kw">public</span> <span class="tk-kw">struct</span> <span class="tk-type">Expired</span>;
+
+<span class="tk-kw">public</span> <span class="tk-kw">static</span> <span class="tk-kw">class</span> <span class="tk-type">Movement</span>
+{
+    <span class="tk-attr">[System(Phase.OnUpdate)]</span>
+    <span class="tk-kw">public</span> <span class="tk-kw">static</span> <span class="tk-kw">void</span> <span class="tk-type">Move</span>(<span class="tk-kw">ref</span> <span class="tk-type">TransformComponent</span> transform, <span class="tk-kw">in</span> <span class="tk-type">Velocity</span> velocity, <span class="tk-kw">float</span> deltaTime) =&gt;
+        transform.<span class="tk-type">Position</span> += velocity.<span class="tk-type">Value</span> * deltaTime;
+
+    <span class="tk-com">// runs after Move, and goes through the Entity API instead of its parameters</span>
+    <span class="tk-attr">[System(Phase.PostUpdate)]</span>
+    <span class="tk-kw">public</span> <span class="tk-kw">static</span> <span class="tk-kw">void</span> <span class="tk-type">Tick</span>(<span class="tk-type">Entity</span> entity, <span class="tk-kw">ref</span> <span class="tk-type">Countdown</span> countdown, <span class="tk-kw">float</span> deltaTime)
+    {
+        countdown.<span class="tk-type">Ticks</span>++;
+        countdown.<span class="tk-type">Seconds</span> -= deltaTime;
+        <span class="tk-kw">if</span> (countdown.<span class="tk-type">Seconds</span> &gt; <span class="tk-lit">0.0f</span> || entity.<span class="tk-type">Has</span>&lt;<span class="tk-type">Expired</span>&gt;())
+        {
+            <span class="tk-kw">return</span>;
+        }
+
+        entity.<span class="tk-type">Add</span>&lt;<span class="tk-type">Expired</span>&gt;();
+        entity.<span class="tk-type">Get</span>&lt;<span class="tk-type">TransformComponent</span>&gt;().<span class="tk-type">Scale</span> = <span class="tk-type">Vector3</span>.<span class="tk-type">Zero</span>;
+        entity.<span class="tk-type">Modified</span>&lt;<span class="tk-type">TransformComponent</span>&gt;();
+        entity.<span class="tk-type">Set</span>(<span class="tk-kw">new</span> <span class="tk-type">Velocity</span> { <span class="tk-type">Value</span> = <span class="tk-type">Vector3</span>.<span class="tk-type">Zero</span> });
+    }
+}</code></pre>
+          </div>
+          <figcaption class="caption">From the engine's test game.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="get-started" class="section" aria-labelledby="start-title">
+      <div class="wrap">
+        <h2 id="start-title">Get started</h2>
+        <h3>Requirements</h3>
+        <ul class="checks checks-plain">
+          <li><a href="https://xmake.io">Xmake</a></li>
+          <li>The <a href="https://vulkan.lunarg.com/sdk/home">Vulkan SDK</a></li>
+          <li>A compiler that supports C++23</li>
+        </ul>
+        <p class="muted">Oxylus builds on Windows, Linux and macOS (through KosmicKrisp).</p>
+
+        <div class="window build-window">
+          <div class="titlebar"><span class="tab">Build</span></div>
+          <ol class="steps">
+            <li>
+              <span class="step-label">Clone</span>
+              <div class="cmd"><code>git clone https://github.com/oxylusengine/Oxylus.git</code><button type="button" class="copy" data-copy="git clone https://github.com/oxylusengine/Oxylus.git" aria-label="Copy clone command">Copy</button></div>
+            </li>
+            <li>
+              <span class="step-label">Configure</span>
+              <div class="cmd"><code>xmake f --toolchain=clang --runtimes=c++_static -m debug</code><button type="button" class="copy" data-copy="xmake f --toolchain=clang --runtimes=c++_static -m debug" aria-label="Copy configure command">Copy</button></div>
+            </li>
+            <li>
+              <span class="step-label">Build</span>
+              <div class="cmd"><code>xmake build</code><button type="button" class="copy" data-copy="xmake build" aria-label="Copy build command">Copy</button></div>
+            </li>
+            <li>
+              <span class="step-label">Run the editor</span>
+              <div class="cmd"><code>xmake r OxylusEditor</code><button type="button" class="copy" data-copy="xmake r OxylusEditor" aria-label="Copy run command">Copy</button></div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="muted">Toolchains: clang-cl on Windows, nix-clang on NixOS, mac-clang on macOS.</p>
+        <p class="muted">Modes: debug, release, dist. Optional: --profile (Tracy), --tests.</p>
+        <p><a href="https://github.com/oxylusengine/Oxylus#building">Full build instructions</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="footer-brand"><img src="assets/logo-mark.svg" width="20" height="21" alt=""><strong>Oxylus Engine</strong><span class="muted">Apache 2.0 licensed</span></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/oxylusengine/Oxylus">Source</a></li>
+        <li><a href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a></li>
+        <li><a href="https://discord.gg/cbQDJrWszk">Discord</a></li>
+        <li><a href="https://github.com/oxylusengine/Oxylus/blob/main/LICENSE.txt">License</a></li>
+        <li><a href="https://github.com/oxylusengine/Oxylus/blob/main/CHANGELOG.md">Changelog</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
