@@ -1,1 +1,88 @@
-hello
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Oxylus is a data-driven game engine written in C++ for 2D and 3D games. It is free and open source.">
+  <title>Oxylus Engine</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = "js";</script>
+  <script src="js/features.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <div class="noscript">
+      <h1>Oxylus Engine</h1>
+      <p>Oxylus is a data-driven game engine written in C++ for 2D and 3D games. It is free and open source.</p>
+      <ul>
+        <li>Oxylus</li>
+        <li>Meshlet rendering</li>
+        <li>Global illumination</li>
+        <li>Virtual shadow maps</li>
+        <li>Ambient occlusion</li>
+        <li>Sky and atmosphere</li>
+        <li>Post-processing</li>
+        <li>Particles</li>
+        <li>2D rendering</li>
+        <li>Physics</li>
+        <li>Audio</li>
+        <li>Networking</li>
+        <li>C# scripting</li>
+        <li>Editor</li>
+        <li>Platforms</li>
+      </ul>
+      <p><a href="https://github.com/oxylusengine/Oxylus">Source</a> | <a href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a></p>
+    </div>
+  </noscript>
+
+  <div class="app" id="app">
+    <header class="menubar">
+      <img class="logo" src="assets/logo-mark.svg" alt="" width="19" height="20"><span class="brand">Oxylus</span>
+      <nav aria-label="Main">
+        <a href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a>
+        <a href="https://github.com/oxylusengine/Oxylus">Source</a>
+        <a href="https://discord.gg/cbQDJrWszk">Discord</a>
+        <a href="https://github.com/oxylusengine/Oxylus/blob/main/LICENSE.txt">License</a>
+      </nav>
+      <span class="version muted">0.1.0 (unreleased)</span>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <div class="left" id="left">
+        <div class="top" id="top">
+          <section class="panel hier" id="p-hier" aria-labelledby="t-hier">
+            <div class="tabstrip"><span class="tab active" id="t-hier">Scene Hierarchy</span></div>
+            <div class="panel-body" id="hier-body"></div>
+          </section>
+          <div class="splitter v" id="sp-hier" role="separator" aria-orientation="vertical" aria-label="Resize scene hierarchy"></div>
+          <section class="panel view" id="p-view" aria-labelledby="t-view">
+            <div class="tabstrip"><span class="tab active" id="t-view">Viewport:Sponza</span></div>
+            <div class="view-body" id="view-body"></div>
+          </section>
+        </div>
+        <div class="splitter h" id="sp-bottom" role="separator" aria-orientation="horizontal" aria-label="Resize bottom panel"></div>
+        <section class="panel bottom" id="p-bottom" aria-label="Console, script and changelog">
+          <div class="tabstrip" role="tablist" aria-label="Bottom panel" id="bottom-tabs"></div>
+          <div class="panel-body" id="bottom-body"></div>
+        </section>
+      </div>
+      <div class="splitter v" id="sp-insp" role="separator" aria-orientation="vertical" aria-label="Resize inspector"></div>
+      <section class="panel insp" id="p-insp" aria-labelledby="t-insp">
+        <div class="tabstrip"><span class="tab active" id="t-insp">Inspector</span></div>
+        <div class="panel-body" id="insp-body"></div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <a class="frame" href="https://github.com/oxylusengine/Oxylus">GitHub</a>
+      <a class="frame" href="https://discord.gg/cbQDJrWszk">Discord</a>
+      <a class="frame" href="https://github.com/oxylusengine/Oxylus/tree/main/docs">Docs</a>
+      <span class="muted">Apache 2.0</span>
+      <span class="muted selected-label" id="status-selected">Selected: Oxylus</span>
+    </footer>
+  </div>
+</body>
+</html>
